@@ -1,2 +1,8 @@
 google-play-scraper
 pandas
+Sastrawi
+scikit-learn
+imbalanced-learn
+matplotlib
+seaborn
+wordcloud

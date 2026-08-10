@@ -3,23 +3,28 @@ Scraping ulasan aplikasi Anterin dari Google Play Store.
 
 Package ID  : com.anterin.dn
 Library     : google-play-scraper
-Output      : anterin_reviews_raw_v2.csv
+Output      : data/anterin_reviews_raw_v2.csv
 
 Cara pakai:
-    pip install google-play-scraper pandas
-    python scrape_anterin_v2.py
+    pip install -r requirements.txt
+    python scripts/scrape_anterin_v2.py
 """
 
 import time
+from pathlib import Path
 import pandas as pd
 from google_play_scraper import reviews, Sort
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 APP_ID = "com.anterin.dn"
 LANG = "id"
 COUNTRY = "id"
-TARGET_COUNT = 2500       
+TARGET_COUNT = 2500
 BATCH_SIZE = 200          # jumlah ulasan per request (max 200 disarankan lib)
-OUTPUT_CSV = "anterin_reviews_raw_v2.csv"
+OUTPUT_CSV = DATA_DIR / "anterin_reviews_raw_v2.csv"
 
 
 def scrape_reviews(app_id, target_count):
